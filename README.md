@@ -1,55 +1,57 @@
-<h1 align="center">Welcome to Video Batch Cutter 👋</h1>
+# Video Cutter
 
+A command-line application to cut videos and convert them to MP3s.
 
-> Cut videos with multiple timestamps using ffmpeg and python
+## Installation
 
-## Install
-First, you need to install [ffmpeg](https://ffmpeg.org/download.html)
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/your-username/video-cutter.git
+   cd video-cutter
+   ```
 
-```sh
-git clone https://github.com/ericksantos12/ffmpeg-cropper.git
-
-cd ffmpeg-cropper
-
-pip install -r requirements.txt
-```
+2. Install the dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
 
 ## Usage
-Create a `cuts.csv` file in source directory and add title, start, and end timestamps in the following format separated by commas, line by line for the respective cuts:
 
+### Cutting Videos
+
+To cut a video, use the `cut` command:
+
+```bash
+python -m video_cutter.cli cut <video_path> <cuts_csv_path> <output_path>
 ```
+
+- `<video_path>`: Path to the video file.
+- `<cuts_csv_path>`: Path to the CSV file with cutting timestamps.
+- `<output_path>`: Directory to save the cut videos.
+
+The CSV file should have the following format:
+
+```csv
 filename,start_timestamp,end_timestamp
+cut1,00:00:00,00:00:10
+cut2,00:00:15,00:00:25
 ```
-### Example
+
+### Converting to MP3
+
+To convert MP4 videos to MP3, use the `to-mp3` command:
+
+```bash
+python -m video_cutter.cli to-mp3 <input_path> <output_path>
 ```
-video1,00:00:01,00:02:00
-video2,00:02:01,00:03:00
+
+- `<input_path>`: Directory with the MP4 files.
+- `<output_path>`: Directory to save the MP3 files.
+
+## Running Tests
+
+To run the tests, use `pytest`:
+
+```bash
+pytest
 ```
-**Important:** do not forget the file format in the title, it needs to correspond to the original file format
-
-After that you can execute the script
-```sh
-python app.py
-```
-After being prompted with the menu, just follow the instructions in terminal
-
-## TODO
-- Implement a way to write to the cuts file via terminal
-- Implement a better menu
-- Implement a feature to download videos using yt-dlp and cut them using ffmpeg
-- Implement a quick cut option
-
-## Author
-
-👤 **Erick Santos**
-
-* Website: https://ericksantos12.neocities.org
-* Twitter: [@ErickSantosS12](https://twitter.com/ErickSantosS12)
-* Github: [@ericksantos12](https://github.com/ericksantos12)
-
-## Show your support
-
-Give a ⭐️ if this project helped you!
-
-***
-_This README was generated with ❤️ by [readme-md-generator](https://github.com/kefranabg/readme-md-generator)_
